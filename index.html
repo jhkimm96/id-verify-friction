@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정상 고객에게는 짧게, 의심 신호에는 끝까지 — 비대면 실명확인 경로 시연</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="intro">
+    <p class="eyebrow">비대면 실명확인 기획 시연</p>
+    <h1>정상 고객에게는 짧게, 의심 신호에는 끝까지</h1>
+    <p class="lede">인증을 시작하기 전에 위험 신호를 먼저 보고, 고객마다 첫 인증 경로를 다르게 정합니다. 점수를 합산하지 않고 규칙표로 정합니다. 고객 유형을 바꾸면 경로가 어떻게 달라지는지 볼 수 있습니다.</p>
+  </header>
+
+  <main class="layout">
+    <section class="phone" aria-label="고객 휴대폰 화면">
+      <div class="screen">
+        <p class="screen-title">계좌 개설 · 본인 확인</p>
+        <p class="bank-only">은행만 보는 신호 · 고객 화면에는 나오지 않음</p>
+        <div id="signals" class="signals"></div>
+        <p class="customer-only">고객이 보는 안내</p>
+        <div id="notices" class="notices" aria-live="polite"></div>
+        <p id="step-summary" class="step-summary"></p>
+        <p class="bank-only">단계 아래 회색 글씨는 은행 기록용 · 고객에게는 단계 이름만 보임</p>
+        <ol id="steps" class="steps"></ol>
+        <div id="counselor" class="counselor" hidden>
+          <div class="call-frame">
+            <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="상담원">
+              <circle cx="60" cy="60" r="58" class="avatar-bg"/>
+              <circle cx="60" cy="48" r="20" class="avatar-face"/>
+              <path d="M24 108c6-22 20-32 36-32s30 10 36 32" class="avatar-body"/>
+              <rect x="41" y="62" width="38" height="6" rx="3" class="avatar-headset"/>
+            </svg>
+            <span class="live">상담원 영상통화</span>
+          </div>
+          <p id="counselor-line" class="bubble"></p>
+        </div>
+        <p id="outcome" class="outcome"></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">고객 유형</h2>
+      <div id="scenario-list" class="scenario-list" role="group" aria-label="고객 유형"></div>
+
+      <h2 class="panel-title">왜 이렇게 설계했나</h2>
+      <p id="why" class="why"></p>
+
+      <div class="compare">
+        <div class="metric"><span class="metric-label">지금 방식</span><strong>모든 고객 2단계</strong></div>
+        <div class="metric"><span class="metric-label">이 고객의 경로</span><strong id="step-count"></strong></div>
+      </div>
+
+      <h2 class="panel-title">원칙</h2>
+      <ul class="rules">
+        <li>'확인 추가' 신호는 몇 개가 겹쳐도 자동 확인만 더한다. 상담원 확인은 세 가지 경우뿐이다: '상담원 확인' 신호, 추가 확인 실패, 같은 의심 행동 반복.</li>
+        <li>추가 확인은 의심받는 경로와 다른 경로로 한다. 휴대폰을 의심하면 그 휴대폰으로 확인하지 않는다.</li>
+        <li>한 번 켜진 의심 신호는 통과해도 지워지지 않는다.</li>
+        <li>사진 품질 실패는 이유와 방법을 알려 주고, 얼굴 불일치는 이유를 알려 주지 않는다.</li>
+        <li>피해자일 가능성이 큰 신호(원격제어 앱, 통화 중)와 정상 고객이 대부분인 신호(휴대폰 변경)는 왜 확인하는지 알려 준다. 도용을 의심하는 신호(주민등록번호 붙여넣기, 한 기기 여러 명의)는 무엇에 걸렸는지 밝히지 않고 "명의를 지키기 위해"라고만 안내한다. 이유를 알려 주면 다음에 그것만 피해서 오기 때문이다.</li>
+      </ul>
+
+      <h2 class="panel-title">근거</h2>
+      <div id="evidence" class="evidence"></div>
+      <ul class="sources">
+        <li>국가통계포털(KOSIS), 개인정보보호위원회 「개인정보보호및활용조사」 2024: 금융 및 보험업 기업의 96.4%가 휴대전화 인증, 96.2%가 공동·금융인증서를 쓴다(복수응답)</li>
+        <li>국가통계포털(KOSIS), 「경찰청범죄통계」 사기수법: 전기통신금융사기 발생 34,101건(2023), 22,229건(2024)</li>
+        <li>비대면 계좌개설 안심차단 2025-03 시행. 원격제어 앱 탐지는 안드로이드에서 운영 중. 기기 변경 시 다중 인증 금감원 지침 2025-04 (언론 보도 기준)</li>
+      </ul>
+      <p class="limits">한계: 실제 은행 인증 기록과 사용자 조사가 없습니다. 은행이 각 신호를 받을 수 있는지는 공개 자료 기준으로 표시했습니다(잡힘·조건부·가설). 비대면 실명확인 가이드라인 원문은 확인하지 못했습니다.</p>
+    </section>
+  </main>
+
+  <script type="module" src="src/demo.js"></script>
+</body>
+</html>

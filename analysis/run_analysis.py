@@ -87,7 +87,7 @@ def write_reports(summary: dict, samples: dict) -> None:
     for category in CATEGORY_ORDER:
         ages = ", ".join(f"{age} {n}" for age, n in sorted(summary["by_age"][category].items()))
         lines.append(f"| {category} | {ages} |")
-    lines += ["", "## 오분류 점검", "", "분류마다 표본 20건을 사람이 읽고 적는다. 표본은 reports/samples.md.", ""]
+    lines += ["", "## 오분류 점검", "", "분류마다 표본 20건을 AI로 판독해 적는다. 표본은 reports/samples.md.", ""]
     (ROOT / "reports").mkdir(exist_ok=True)
     report = ROOT / "reports" / "analysis.md"
     if not report.exists():
